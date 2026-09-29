@@ -1,0 +1,106 @@
+SKIP xlam-2-1b: results already exist
+SKIP arch-agent-1.5b: results already exist
+SKIP ternary-bonsai-tq2: results already exist
+SKIP ternary-bonsai-q4: results already exist
+SKIP hammer2.1-3b: results already exist
+SKIP xlam-2-3b: results already exist
+SKIP nanbeige4-3b: results already exist
+SKIP xlam-2-8b: results already exist
+SKIP qwen2.5-3b: results already exist
+SKIP qwen2.5-coder-3b: results already exist
+SKIP hermes3-3b-q5: results already exist
+SKIP hermes3-3b-q4: results already exist
+SKIP granite4.1-3b: results already exist
+SKIP granite4-3b: results already exist
+SKIP granite4.2-3b: results already exist
+SKIP granite3.2-2b: results already exist
+
+======================================================================
+BFCL Test Runner — 7 models to test
+======================================================================
+
+
+────────────────────────────────────────────────────────────
+[1/7] qwen3.5-2b (2.0GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching qwen3.5-2b.gguf...
+  Waiting for server... TIMEOUT — server didn't start
+
+────────────────────────────────────────────────────────────
+[2/7] deepseek-r1-7b (4.4GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching deepseek-r1-7b.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 1013s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[3/7] deepseek-r1-1.5b (1.5GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching deepseek-r1-1.5b.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 283s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[4/7] smallthinker-3b (2.0GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching smallthinker-3b-q4_k_m.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 648s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[5/7] ministral-3b (2.5GB, Q5_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching ministral-3b-instruct-q5_k_m.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 637s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[6/7] llama3.2-3b (2.0GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching llama3.2-3b.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 17/30 (56.7%) in 45s
+    irrelevance    : 1/6 (16.7%)
+    multiple       : 5/8 (62.5%)
+    simple         : 11/16 (68.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[7/7] qwen3.5-9b (4.1GB, Q3_K_S)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Qwen3.5-9B-Q3_K_S.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 15/30 (50.0%) in 191s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 9/16 (56.2%)
+  Killing server...

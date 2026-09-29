@@ -945,6 +945,7 @@ def send_tool_call_request(
         "tools": tools,
         "tool_choice": "auto",
         "temperature": temperature,
+        "max_tokens": 512,
         "parallel_tool_calls": parallel_tool_calls,
     }
     response = requests.post(url, json=payload, timeout=timeout)
@@ -1123,8 +1124,8 @@ def main() -> int:
                         help="Comma-separated categories to run (default: all)")
     parser.add_argument("--temperature", type=float, default=0.0,
                         help="Sampling temperature (default: 0.0 = deterministic)")
-    parser.add_argument("--timeout", type=int, default=60,
-                        help="Per-request timeout in seconds (default: 60)")
+    parser.add_argument("--timeout", type=int, default=120,
+                        help="Per-request timeout in seconds (default: 120)")
     parser.add_argument("--output", default=None,
                         help="Save results JSON to this file")
     args = parser.parse_args()

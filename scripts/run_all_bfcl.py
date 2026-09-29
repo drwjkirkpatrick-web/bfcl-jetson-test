@@ -159,7 +159,15 @@ def run_bfcl_test(model_name: str) -> dict | None:
         "--output", output_file,
     ]
 
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=1200)
+    except subprocess.TimeoutExpired:
+        print(f"  TIMEOUT after 1200s — reasoning model generating long CoT")
+        # Save partial result if it exists
+        if os.path.exists(output_file):
+            with open(output_file) as f:
+                return json.load(f)
+        return None
 
     if result.returncode != 0 and not os.path.exists(output_file):
         print(f"  ERROR: {result.stderr[:200]}")
@@ -179,6 +187,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run BFCL tests on all models")
     parser.add_argument("--new-only", action="store_true", help="Only test 8 new models")
     parser.add_argument("--zoo-only", action="store_true", help="Only test zoo models")
+    parser.add_argument("--skip-existing", action="store_true", help="Skip models with existing results")
     parser.add_argument("--models", default=None, help="Comma-separated model names to test")
     args = parser.parse_args()
 
@@ -197,6 +206,11 @@ def main() -> int:
     testable = []
     for m in models:
         if os.path.exists(m["path"]):
+            if args.skip_existing:
+                result_file = RESULTS_DIR / f"{m['name']}.json"
+                if result_file.exists():
+                    print(f"SKIP {m['name']}: results already exist")
+                    continue
             testable.append(m)
         else:
             print(f"SKIP {m['name']}: file not found at {m['path']}")

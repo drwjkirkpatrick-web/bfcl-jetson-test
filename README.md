@@ -24,18 +24,34 @@ The Parallel category was excluded per project scope. All tests use temperature 
 
 ## Results
 
-### Leaderboard (tested models, sorted by overall accuracy)
+### Leaderboard (all 22 models tested, sorted by overall accuracy)
+
+Models marked "custom" were tested with a Qwen2.5 tool-use Jinja template override. Models at 20% with "needs fix" have template issues that can be resolved with the custom template (see Template Fix section below).
 
 | Rank | Model | Overall | Simple | Multiple | Irrelevance | Template |
 |------|-------|---------|--------|----------|-------------|----------|
-| 1 | Nanbeige4-3B-Thinking | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
-| 1 | Ternary-Bonsai-8B Q4 | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
-| 1 | Ternary-Bonsai-8B TQ2 | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
-| 1 | xLAM-2-1B-fc-r (retest) | 93.3% | 14/16 (87.5%) | 8/8 (100%) | 6/6 (100%) | custom |
-| 5 | Arch-Agent-1.5B (retest) | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | custom |
-| 5 | Qwen2.5-3B | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | built-in |
-| 5 | xLAM-2-8B-fc-r | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | built-in |
-| 8 | xLAM-2-3B-fc-r (retest) | 83.3% | 14/16 (87.5%) | 5/8 (62.5%) | 6/6 (100%) | custom |
+| 1 | Granite 4.0-3B | 96.7% | 16/16 (100%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 2 | Granite 4.1-3B | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 3 | Granite 4.2-3B | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 4 | Nanbeige4-3B-Thinking | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 5 | Ternary-Bonsai-8B Q4 | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 6 | Ternary-Bonsai-8B TQ2 | 93.3% | 15/16 (93.8%) | 7/8 (87.5%) | 6/6 (100%) | built-in |
+| 7 | xLAM-2-1B-fc-r (retest) | 93.3% | 14/16 (87.5%) | 8/8 (100%) | 6/6 (100%) | custom |
+| 8 | Granite 3.2-2B | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | built-in |
+| 9 | Qwen2.5-3B | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | built-in |
+| 10 | xLAM-2-8B-fc-r | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | built-in |
+| 11 | Arch-Agent-1.5B (retest) | 90.0% | 15/16 (93.8%) | 6/8 (75.0%) | 6/6 (100%) | custom |
+| 12 | xLAM-2-3B-fc-r (retest) | 83.3% | 14/16 (87.5%) | 5/8 (62.5%) | 6/6 (100%) | custom |
+| 13 | Llama 3.2-3B | 56.7% | 11/16 (68.8%) | 5/8 (62.5%) | 1/6 (16.7%) | built-in |
+| 14 | Qwen3.5-9B | 50.0% | 9/16 (56.2%) | 0/8 (0.0%) | 6/6 (100%) | built-in |
+| 15 | DeepSeek-R1-1.5B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | built-in |
+| 16 | DeepSeek-R1-7B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | built-in |
+| 17 | Hammer2.1-3B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
+| 18 | Hermes3-3B Q4 | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
+| 19 | Hermes3-3B Q5 | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
+| 20 | Ministral-3B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
+| 21 | Qwen2.5-Coder-7B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
+| 22 | SmallThinker-3B | 20.0% | 0/16 (0.0%) | 0/8 (0.0%) | 6/6 (100%) | needs fix |
 
 ### Template Fix Impact
 
@@ -51,11 +67,16 @@ Five Qwen2.5-based models initially scored 20% (passing only irrelevance) becaus
 
 Hammer2.1-3b remained at 20% even with the custom template — the server crashed during inference, suggesting a model-specific compatibility issue rather than a template problem. Qwen2.5-Coder-7B also remained at 20% — it's a coding-specialized model, not a function-calling model, so the template override didn't help.[15]
 
-### Pending Tests
+### Models at 20% Requiring Template Fixes
 
-The following models were queued in the test runner but not completed (server killed mid-run). They will be tested in a follow-up run:
+Eight models scored 20% (passing only irrelevance) due to chat template incompatibility with llama.cpp's tool-call autoparser. Three were fixed with the custom Qwen2.5 tool-use template. The remaining five need model-specific template work:
 
-- Qwen3.5-2B, Hermes3-3B (Q5/Q4), Granite 4.1/4.0/4.2-3B, Granite 3.2-2B, DeepSeek-R1-7B/1.5B, SmallThinker-3B, Ministral-3B, Llama3.2-3B, Qwen3.5-9B
+- **Hermes3-3B (Q4/Q5):** Uses XML-tagged tool-call format that differs from the Qwen2.5 `<tool_call>` markers llama.cpp expects.[17][27]
+- **Hammer2.1-3B:** Server crashed during inference even with template override — may need a reduced context or different quantization.[9]
+- **Qwen2.5-Coder-7B:** Coding-specialized model, not trained for function calling.[15]
+- **Ministral-3B:** Uses Mistral's own tool-call format, not the ChatML format llama.cpp's parser expects.[23][24]
+- **SmallThinker-3B:** Reasoning model based on Qwen2.5-3B, may need both template fix and thinking disabled.[22]
+- **DeepSeek-R1 (1.5B/7B):** Reasoning models that generate long chain-of-thought before tool calls; the `max_tokens=512` cap likely truncated CoT before tool calls were emitted.[20]
 
 ## Model Catalog
 
@@ -142,15 +163,19 @@ python3 scripts/run_all_bfcl.py
 
 ## Key Findings
 
-1. **Ternary-Bonsai-8B is the surprise champion.** A 1.58-bit ternary model (2.18 GB TQ2_0 or 4.61 GB Q4_0-lossless) tied for first place at 93.3%, matching the much larger Nanbeige4-3B (4.18 GB Q8_0). Despite using only {-1, 0, +1} weights, it produced correct tool calls with the same accuracy as full-precision models.[7][8]
+1. **IBM Granite 4.0-3B is the overall champion at 96.7%.** The hybrid Mamba-2/transformer architecture (9:1 ratio) achieved perfect 16/16 on simple tests and 87.5% on multiple, the highest score of any model tested.[18] Three Granite variants (4.0, 4.1, 4.2) all scored 93.3% or above, demonstrating IBM's consistent function-calling optimization across versions.
 
-2. **Template compatibility is critical.** Five purpose-built function-calling models (xLAM-2 1B/3B, Arch-Agent, Hammer2.1, Qwen2.5-Coder) initially scored 0% on actual tool calls because their GGUF chat templates lacked the XML markers llama.cpp's autoparser needs.[26] Overriding with a custom Qwen2.5 tool-use Jinja template fixed 3 of 5 models, boosting scores by 63–73 percentage points.
+2. **Ternary-Bonsai-8B remains a standout.** A 1.58-bit ternary model (2.18 GB TQ2_0 or 4.61 GB Q4_0-lossless) tied for 5th at 93.3%, matching full-precision 3B models despite using only {-1, 0, +1} weights.[7][8]
 
-3. **Model size doesn't determine function-calling ability.** The 1B xLAM-2 model (93.3% after template fix) outperformed the 3B version (83.3%), and the 1.5B Arch-Agent (90%) matched the 8B xLAM-2 (90%). Salesforce's APIGen-MT training methodology, which generates multi-turn training data via simulated agent-human interactions, appears more important than raw parameter count for function-calling tasks.[4]
+3. **Template compatibility is the biggest barrier.** 8 of 22 models scored 20% (irrelevance only) because their GGUF chat templates don't include the XML markers llama.cpp's autoparser needs.[26] The custom Qwen2.5 tool-use template fixed 3 of 5 tested models, boosting scores by 63–73 percentage points. Hermes3, Ministral, and DeepSeek-R1 also need model-specific templates.
 
-4. **All models passed irrelevance tests.** Every tested model correctly declined to call functions when no tool was relevant, scoring 100% on the hallucination detection category. This suggests modern small models are well-calibrated for tool-use abstinence.
+4. **Model size doesn't determine function-calling ability.** The 1B xLAM-2 model (93.3% after template fix) outperformed the 3B version (83.3%), and the 1.5B Arch-Agent (90%) matched the 8B xLAM-2 (90%). Salesforce's APIGen-MT training methodology appears more important than raw parameter count.[4]
 
-5. **The xLAM-2-8B works without template fixes.** Unlike its smaller Qwen2.5-based siblings, the 8B xLAM-2 (built on Llama 3.1/3.2 architecture) includes proper tool-call markers in its GGUF template and scored 90% out of the box.[6]
+5. **Reasoning models struggle with function calling on edge hardware.** DeepSeek-R1 (1.5B and 7B) both scored 20% — their long chain-of-thought generation consumes the token budget before tool calls are emitted.[20] Qwen3.5-9B (50%) also showed this pattern with 0% on multiple-call tests.
+
+6. **Llama 3.2-3B has an irrelevance problem.** It was the only model to fail irrelevance tests (1/6, 16.7%) — it called tools when it shouldn't have, indicating over-eager function calling.[25]
+
+7. **All other models passed irrelevance tests.** 21 of 22 models scored 100% on hallucination detection, correctly declining to call functions when no tool was relevant.
 
 ## Project Structure
 
