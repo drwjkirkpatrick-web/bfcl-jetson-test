@@ -1,0 +1,150 @@
+
+======================================================================
+BFCL Test Runner — 23 models to test
+======================================================================
+
+
+────────────────────────────────────────────────────────────
+[1/23] xlam-2-1b (1.65GB, Q8_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching xLAM-2-1B-fc-r-Q8_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 43s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[2/23] arch-agent-1.5b (1.65GB, Q8_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Arch-Agent-1.5B-q8_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 82s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[3/23] ternary-bonsai-tq2 (2.12GB, TQ2_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Ternary-Bonsai-8B-TQ2_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 28/30 (93.3%) in 781s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 7/8 (87.5%)
+    simple         : 15/16 (93.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[4/23] ternary-bonsai-q4 (4.3GB, Q4_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Ternary-Bonsai-8B-Q4_0-lossless.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 28/30 (93.3%) in 118s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 7/8 (87.5%)
+    simple         : 15/16 (93.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[5/23] hammer2.1-3b (3.28GB, Q8_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Hammer2.1-3b.Q8_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 55s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[6/23] xlam-2-3b (3.29GB, Q8_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching xLAM-2-3B-fc-r-Q8_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 55s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[7/23] nanbeige4-3b (4.18GB, Q8_0)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Nanbeige_Nanbeige4-3B-Thinking-2511-Q8_0.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 28/30 (93.3%) in 449s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 7/8 (87.5%)
+    simple         : 15/16 (93.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[8/23] xlam-2-8b (4.92GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Llama-xLAM-2-8B-fc-r-Q4_K_M.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 27/30 (90.0%) in 106s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 6/8 (75.0%)
+    simple         : 15/16 (93.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[9/23] qwen2.5-3b (2.0GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching qwen2.5-3b.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 27/30 (90.0%) in 150s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 6/8 (75.0%)
+    simple         : 15/16 (93.8%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[10/23] qwen2.5-coder-3b (4.4GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf...
+  Waiting for server... READY
+  Running BFCL tests...
+  Result: 6/30 (20.0%) in 198s
+    irrelevance    : 6/6 (100.0%)
+    multiple       : 0/8 (0.0%)
+    simple         : 0/16 (0.0%)
+  Killing server...
+
+────────────────────────────────────────────────────────────
+[11/23] qwen3.5-2b (2.0GB, Q4_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching qwen3.5-2b.gguf...
+  Waiting for server... TIMEOUT — server didn't start
+
+────────────────────────────────────────────────────────────
+[12/23] hermes3-3b-q5 (2.5GB, Q5_K_M)
+────────────────────────────────────────────────────────────
+  Killing previous server...
+  Launching hermes3-3b-q5_k_m.gguf...
+  Waiting for server... READY
+  Running BFCL tests...

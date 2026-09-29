@@ -1,0 +1,72 @@
+
+============================================================
+Retesting: hammer2.1-3b-retest (Hammer2.1-3b.Q8_0.gguf)
+============================================================
+  Launching with custom template...
+  Server ready. Running tests...
+ port=8090): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+============================================================
+BFCL-Style Test Results: hammer2.1-3b-retest
+============================================================
+Overall: 6/30 (20.0%)
+
+Per-Category:
+  irrelevance    :  6/ 6 (100.0%)
+  multiple       :  0/ 8 (0.0%)
+  simple         :  0/16 (0.0%)
+============================================================
+
+Results saved to results/hammer2.1-3b-retest.json
+
+
+============================================================
+Retesting: arch-agent-1.5b-retest (Arch-Agent-1.5B-q8_0.gguf)
+============================================================
+  Launching with custom template...
+  Server ready. Running tests...
+stop
+  [PASS] irrelevance_06       (irrelevance ) tokens=  240  finish=stop
+
+============================================================
+BFCL-Style Test Results: arch-agent-1.5b-retest
+============================================================
+Overall: 27/30 (90.0%)
+
+Per-Category:
+  irrelevance    :  6/ 6 (100.0%)
+  multiple       :  6/ 8 (75.0%)
+  simple         : 15/16 (93.8%)
+============================================================
+
+Results saved to results/arch-agent-1.5b-retest.json
+
+
+============================================================
+Retesting: qwen2.5-coder-7b-retest (/home/walker/models/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf)
+============================================================
+  Launching with custom template...
+  Server ready. Running tests...
+=stop
+  [PASS] irrelevance_06       (irrelevance ) tokens=  211  finish=stop
+
+============================================================
+BFCL-Style Test Results: qwen2.5-coder-7b-retest
+============================================================
+Overall: 6/30 (20.0%)
+
+Per-Category:
+  irrelevance    :  6/ 6 (100.0%)
+  multiple       :  0/ 8 (0.0%)
+  simple         :  0/16 (0.0%)
+============================================================
+
+Results saved to results/qwen2.5-coder-7b-retest.json
+
+
+============================================================
+RETEST SUMMARY
+============================================================
+  hammer2.1-3b-retest: unknown%
+  arch-agent-1.5b-retest: unknown%
+  qwen2.5-coder-7b-retest: unknown%

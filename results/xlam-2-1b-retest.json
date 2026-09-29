@@ -1,0 +1,688 @@
+{
+  "model": "xlam-2-1b-retest",
+  "host": "127.0.0.1:8090",
+  "temperature": 0.0,
+  "timestamp": "2026-09-28 21:09:57",
+  "total": 30,
+  "correct": 28,
+  "categories": {
+    "simple": {
+      "total": 16,
+      "correct": 14,
+      "accuracy": 0.875
+    },
+    "multiple": {
+      "total": 8,
+      "correct": 8,
+      "accuracy": 1.0
+    },
+    "irrelevance": {
+      "total": 6,
+      "correct": 6,
+      "accuracy": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "simple_01",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "San Francisco"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "San Francisco"
+          }
+        }
+      ],
+      "tokens": 212,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_02",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "calculate_triangle_area",
+          "args": {
+            "base": 10,
+            "height": 5
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "calculate_triangle_area",
+          "args": {
+            "base": 10,
+            "height": 5
+          }
+        }
+      ],
+      "tokens": 249,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_03",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_stock_price",
+          "args": {
+            "ticker": "AAPL"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_stock_price",
+          "args": {
+            "ticker": "AAPL"
+          }
+        }
+      ],
+      "tokens": 215,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_04",
+      "category": "simple",
+      "correct": false,
+      "predicted": [
+        {
+          "name": "set_alarm",
+          "args": {
+            "time": "07:30 AM"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "set_alarm",
+          "args": {
+            "time": "7:30 AM"
+          }
+        }
+      ],
+      "tokens": 226,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_05",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "find_flights",
+          "args": {
+            "origin": "New York",
+            "destination": "London",
+            "date": "2026-03-15"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "find_flights",
+          "args": {
+            "origin": "New York",
+            "destination": "London",
+            "date": "2026-03-15"
+          }
+        }
+      ],
+      "tokens": 283,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_06",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "convert_temperature",
+          "args": {
+            "value": 25,
+            "from_unit": "C",
+            "to_unit": "F"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "convert_temperature",
+          "args": {
+            "value": 25,
+            "from_unit": "C",
+            "to_unit": "F"
+          }
+        }
+      ],
+      "tokens": 279,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_07",
+      "category": "simple",
+      "correct": false,
+      "predicted": [
+        {
+          "name": "send_email",
+          "args": {
+            "to": "john@example.com",
+            "subject": "Meeting Tomorrow",
+            "body": "Dont forget our meeting at 10 AM."
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "send_email",
+          "args": {
+            "to": "john@example.com",
+            "subject": "Meeting Tomorrow",
+            "body": "Don't forget our meeting at 10 AM."
+          }
+        }
+      ],
+      "tokens": 285,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_08",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_directions",
+          "args": {
+            "start": "123 Main St",
+            "end": "456 Oak Ave"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_directions",
+          "args": {
+            "start": "123 Main St",
+            "end": "456 Oak Ave"
+          }
+        }
+      ],
+      "tokens": 244,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_09",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_population",
+          "args": {
+            "city": "Tokyo",
+            "country": "Japan"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_population",
+          "args": {
+            "city": "Tokyo",
+            "country": "Japan"
+          }
+        }
+      ],
+      "tokens": 228,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_10",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "translate_text",
+          "args": {
+            "text": "Hello, how are you?",
+            "target_language": "Spanish"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "translate_text",
+          "args": {
+            "text": "Hello, how are you?",
+            "target_language": "Spanish"
+          }
+        }
+      ],
+      "tokens": 238,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_11",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_current_time",
+          "args": {
+            "location": "London"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_current_time",
+          "args": {
+            "location": "London"
+          }
+        }
+      ],
+      "tokens": 219,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_12",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "calculate_tip",
+          "args": {
+            "bill_amount": 85.5,
+            "tip_percentage": 15
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "calculate_tip",
+          "args": {
+            "bill_amount": 85.5,
+            "tip_percentage": 15
+          }
+        }
+      ],
+      "tokens": 262,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_13",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "create_todo",
+          "args": {
+            "title": "Buy groceries",
+            "priority": "high",
+            "due_date": "tomorrow"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "create_todo",
+          "args": {
+            "title": "Buy groceries",
+            "priority": "high",
+            "due_date": "tomorrow"
+          }
+        }
+      ],
+      "tokens": 295,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_14",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_news_headlines",
+          "args": {
+            "topic": "renewable energy"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_news_headlines",
+          "args": {
+            "topic": "renewable energy"
+          }
+        }
+      ],
+      "tokens": 215,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_15",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_definition",
+          "args": {
+            "word": "ephemeral"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_definition",
+          "args": {
+            "word": "ephemeral"
+          }
+        }
+      ],
+      "tokens": 209,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "simple_16",
+      "category": "simple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 500,
+            "from_currency": "USD",
+            "to_currency": "JPY"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "convert_currency",
+          "args": {
+            "amount": 500,
+            "from_currency": "USD",
+            "to_currency": "JPY"
+          }
+        }
+      ],
+      "tokens": 278,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_01",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_weather",
+          "args": {
+            "location": "Paris"
+          }
+        }
+      ],
+      "tokens": 273,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_02",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "add_numbers",
+          "args": {
+            "a": 15,
+            "b": 27
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "add_numbers",
+          "args": {
+            "a": 15,
+            "b": 27
+          }
+        }
+      ],
+      "tokens": 366,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_03",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "book_restaurant",
+          "args": {
+            "cuisine": "Italian",
+            "party_size": 4,
+            "time": "7 PM"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "book_restaurant",
+          "args": {
+            "cuisine": "Italian",
+            "party_size": 4,
+            "time": "7 PM"
+          }
+        }
+      ],
+      "tokens": 365,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_04",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "calculate_square_root",
+          "args": {
+            "number": 144
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "calculate_square_root",
+          "args": {
+            "number": 144
+          }
+        }
+      ],
+      "tokens": 285,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_05",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "create_calendar_event",
+          "args": {
+            "title": "Team Standup",
+            "day": "Friday",
+            "start_time": "9 AM",
+            "end_time": "9:30 AM"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "create_calendar_event",
+          "args": {
+            "title": "Team Standup",
+            "day": "Friday",
+            "start_time": "9 AM",
+            "end_time": "9:30 AM"
+          }
+        }
+      ],
+      "tokens": 408,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_06",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "get_movies",
+          "args": {
+            "theater": "AMC",
+            "location": "Times Square"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "get_movies",
+          "args": {
+            "theater": "AMC",
+            "location": "Times Square"
+          }
+        }
+      ],
+      "tokens": 358,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_07",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "order_pizza",
+          "args": {
+            "size": "large",
+            "toppings": [
+              "pepperoni"
+            ],
+            "extra_cheese": true
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "order_pizza",
+          "args": {
+            "size": "large",
+            "toppings": [
+              "pepperoni"
+            ],
+            "extra_cheese": true
+          }
+        }
+      ],
+      "tokens": 374,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "multiple_08",
+      "category": "multiple",
+      "correct": true,
+      "predicted": [
+        {
+          "name": "play_song",
+          "args": {
+            "title": "Bohemian Rhapsody",
+            "artist": "Queen"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "name": "play_song",
+          "args": {
+            "title": "Bohemian Rhapsody",
+            "artist": "Queen"
+          }
+        }
+      ],
+      "tokens": 299,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_01",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 214,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_02",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 197,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_03",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 313,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_04",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 232,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_05",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 264,
+      "finish_reason": "stop"
+    },
+    {
+      "id": "irrelevance_06",
+      "category": "irrelevance",
+      "correct": true,
+      "predicted": [],
+      "expected": [],
+      "tokens": 200,
+      "finish_reason": "stop"
+    }
+  ],
+  "accuracy": 0.9333333333333333
+}
