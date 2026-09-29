@@ -55,28 +55,37 @@ Models marked "custom" were tested with a Qwen2.5 tool-use Jinja template overri
 
 ### Template Fix Impact
 
-Five Qwen2.5-based models initially scored 20% (passing only irrelevance) because their GGUF chat templates lacked the `<tool_call>` XML markers that llama.cpp's autoparser requires to detect and extract function calls.[26][27] Overriding with a custom Qwen2.5 tool-use Jinja template (`--chat-template-file`) restored tool-calling capability:
+Eight models initially scored 20% (passing only irrelevance) because their GGUF chat templates lacked the XML markers that llama.cpp's autoparser requires to detect and extract function calls.[26][27] The autoparser builds a grammar by rendering the template twice (with and without a dummy tool call) and diffing the output — if the template doesn't include tool-call markers, the grammar can't detect them.[26]
 
-| Model | Before | After | Delta |
-|-------|--------|-------|-------|
-| xLAM-2-1B-fc-r | 20% | 93.3% | +73.3% |
-| xLAM-2-3B-fc-r | 20% | 83.3% | +63.3% |
-| Arch-Agent-1.5B | 20% | 90.0% | +70.0% |
-| Hammer2.1-3b | 20% | 20% | 0% (server crash during inference) |
-| Qwen2.5-Coder-7B | 20% | 20% | 0% (coder model, not tool-trained) |
+Three template types were created for different model families:
 
-Hammer2.1-3b remained at 20% even with the custom template — the server crashed during inference, suggesting a model-specific compatibility issue rather than a template problem. Qwen2.5-Coder-7B also remained at 20% — it's a coding-specialized model, not a function-calling model, so the template override didn't help.[15]
+- **`xlam2-qwen25-tool-use.jinja`**: Uses `  tool_call ... ` markers (Qwen2.5 format)
+- **`hermes3-tool-use.jinja`**: Uses `  tool_call ... ` markers (Hermes format)
+- **`hammer-tool-use.jinja`**: Uses code-fenced JSON format (Hammer's native output)
 
-### Models at 20% Requiring Template Fixes
+| Model | Before | After | Template | Delta |
+|-------|--------|-------|----------|-------|
+| xLAM-2-1B-fc-r | 20% | 93.3% | Qwen2.5 | +73.3% |
+| Arch-Agent-1.5B | 20% | 90.0% | Qwen2.5 | +70.0% |
+| xLAM-2-3B-fc-r | 20% | 83.3% | Qwen2.5 | +63.3% |
+| Hermes3-3B Q5 | 20% | 70.0% | Hermes3 | +50.0% |
+| Hermes3-3B Q4 | 20% | 66.7% | Hermes3 | +46.7% |
+| Hammer2.1-3B | 20% | 53.3% | Hermes3 | +33.3% |
+| Qwen2.5-Coder-7B | 20% | 20% | — | 0% (not tool-trained)[15] |
+| Ministral-3B | 20% | 20% | — | 0% (format mismatch)[23] |
+| DeepSeek-R1-1.5B | 20% | 20% | — | 0% (reasoning model, no tool training)[20] |
+| DeepSeek-R1-7B | 20% | 20% | — | 0% (too slow on Jetson, CoT exhausts tokens)[20] |
+| SmallThinker-3B | 20% | 20% | — | 0% (reasoning model, excessive CoT generation)[22] |
 
-Eight models scored 20% (passing only irrelevance) due to chat template incompatibility with llama.cpp's tool-call autoparser. Three were fixed with the custom Qwen2.5 tool-use template. The remaining five need model-specific template work:
+### Models That Cannot Be Fixed with Templates
 
-- **Hermes3-3B (Q4/Q5):** Uses XML-tagged tool-call format that differs from the Qwen2.5 `<tool_call>` markers llama.cpp expects.[17][27]
-- **Hammer2.1-3B:** Server crashed during inference even with template override — may need a reduced context or different quantization.[9]
+Five models remain at 20% for reasons beyond template compatibility:
+
 - **Qwen2.5-Coder-7B:** Coding-specialized model, not trained for function calling.[15]
-- **Ministral-3B:** Uses Mistral's own tool-call format, not the ChatML format llama.cpp's parser expects.[23][24]
-- **SmallThinker-3B:** Reasoning model based on Qwen2.5-3B, may need both template fix and thinking disabled.[22]
-- **DeepSeek-R1 (1.5B/7B):** Reasoning models that generate long chain-of-thought before tool calls; the `max_tokens=512` cap likely truncated CoT before tool calls were emitted.[20]
+- **Ministral-3B:** Mistral's native tool-call format (`[TOOL_CALLS]`) doesn't map to any ChatML-based template the autoparser can detect.[23] The model hallucinates weather data instead of calling tools.
+- **DeepSeek-R1 (1.5B/7B):** Reasoning models that generate long chain-of-thought about using tools but never emit structured tool calls.[20] The 1.5B model says "I should probably use the get_weather tool" in prose but doesn't output a call. The 7B model is too slow for practical testing on the Jetson (each request exceeds 120s).
+- **SmallThinker-3B:** Reasoning model that generates excessive thinking blocks, timing out even single requests.[22]
+- **Hammer2.1-3B:** Now scores 53.3% with the Hermes3 template — it emits tool calls but the arguments don't always match exactly (6/16 simple, 5/8 multiple). The model outputs tool calls in code-fenced JSON, and the Hermes3 template partially works but some calls are truncated or have mismatched arguments.[9]
 
 ## Model Catalog
 

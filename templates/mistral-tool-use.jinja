@@ -1,0 +1,43 @@
+{# Mistral/Ministral tool-use template for llama.cpp
+   Uses Mistral [TOOL_CALLS] format for tool calling.
+#}
+{%- if messages[0]['role'] == 'system' %}
+    {{- '<s>[INST] ' + messages[0]['content'] + '\n\n' }}
+{%- else %}
+    {{- '<s>[INST] ' }}
+{%- endif %}
+{%- if tools %}
+    {{- 'You have access to the following tools. Use them when appropriate:\n' }}
+    {%- for tool in tools %}
+        {{- '\n' }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- '\n\nWhen you need to call a tool, use [TOOL_CALLS] format:\n[TOOL_CALLS] [{"name": "function_name", "arguments": {"arg": "value"}}]\n\n' }}
+{%- endif %}
+{%- for message in messages %}
+    {%- if message.role == "user" and not (loop.first and messages[0]['role'] != 'system') %}
+        {{- message.content + '[/INST]' }}
+    {%- elif message.role == "user" and loop.first and messages[0]['role'] != 'system' %}
+        {{- message.content + '[/INST]' }}
+    {%- elif message.role == "assistant" %}
+        {%- if message.tool_calls %}
+            {{- ' [TOOL_CALLS] [' }}
+            {%- for tc in message.tool_calls %}
+                {%- if tc.function is defined %}{% set tc = tc.function %}{% endif %}
+                {{- '{"name": "' + tc.name + '", "arguments": ' + tc.arguments + '}' }}
+                {%- if not loop.last %}, {% endif %}
+            {%- endfor %}
+            {{- ']</s>' }}
+        {%- else %}
+            {{- ' ' + message.content + '</s>' }}
+        {%- endif %}
+    {%- elif message.role == "tool" %}
+        {{- '<s>[TOOL_RESULTS] ' + message.content + '[/TOOL_RESULTS]</s>' }}
+    {%- endif %}
+    {%- if message.role == "user" and not loop.last %}
+        {{- '<s>[INST] ' }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- ' ' }}
+{%- endif %}
